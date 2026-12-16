@@ -17,7 +17,7 @@ import os
 # oled.show()
 
 
-def boot_screen():
+def boot_screen(oled):
 
     MeowPiBoot1 = bytes([
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 
@@ -160,7 +160,7 @@ def boot_screen():
 
     oled.image(image)
 
-def list_modes(font):
+def list_modes(font,oled):
     modelist = [ item for item in os.listdir('Modes') if os.path.isdir(os.path.join('Modes', item)) ]
     oled_display.clear()
     y = 0
