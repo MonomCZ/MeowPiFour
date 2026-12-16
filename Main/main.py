@@ -5,6 +5,7 @@ import Functions.oled_display as oled_display
 import adafruit_ssd1306
 import board
 import busio
+import time
 
 font = config.font
 #oled display shi
@@ -18,4 +19,5 @@ oled.show()
 
 #import_modes_infos, imported_main_mode_files = Functions.dynamic_mode_import.import_modes()
 Functions.ui.boot_screen()
+time.sleep(3)
 Functions.ui.list_modes(font)
