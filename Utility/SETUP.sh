@@ -14,8 +14,13 @@ source /etc/environment
 #installs pip packages
 pip3 install --break-system-packages adafruit-blinka adafruit-circuitpython-ssd1306
 
+#fix kitty terminal when ssh-ing
+export TERM=xterm
 
 sudo raspi-config nonint do_i2c 0
+
+#custom commands
+echo ""alias turn_off_oled = "python ~/MeowPiFour/Utility/turn_off_oled.py"" > ~/.bashrc
 
 #fix for a rare issue i once had with ssh
 grep -qxF 'export TERM=xterm-256color' ~/.bashrc || echo 'export TERM=xterm-256color' >> ~/.bashrc
