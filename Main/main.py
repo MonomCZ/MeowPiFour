@@ -18,6 +18,6 @@ oled.fill(0)
 oled.show()
 
 #import_modes_infos, imported_main_mode_files = Functions.dynamic_mode_import.import_modes()
-Functions.ui.boot_screen()
+Functions.ui.boot_screen(oled)
 time.sleep(3)
-Functions.ui.list_modes(font)
+Functions.ui.list_modes(font,oled)

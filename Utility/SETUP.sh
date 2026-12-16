@@ -9,7 +9,7 @@ sudo apt install -y fonts-firacode fonts-jetbrains-mono fonts-hack fonts-terminu
 cd ~/MeowPiFour
 
 #sets up the python path for the project (i think so atleast)
-echo 'PYTHONPATH=/home/avsie/MeowPi-3' | sudo tee -a /etc/environment
+#echo 'PYTHONPATH=/home/avsie/MeowPi-3' | sudo tee -a /etc/environment
 source /etc/environment
 #installs pip packages
 pip3 install --break-system-packages adafruit-blinka adafruit-circuitpython-ssd1306
