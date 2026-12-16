@@ -20,7 +20,7 @@ export TERM=xterm
 sudo raspi-config nonint do_i2c 0
 
 #custom commands
-echo 'alias turn_off_oled = python ~/MeowPiFour/Utility/turn_off_oled.py' > ~/.bashrc
+echo 'alias turn_off_oled = "python ~/MeowPiFour/Utility/turn_off_oled.py"' >> ~/.bashrc
 
 #fix for a rare issue i once had with ssh
 grep -qxF 'export TERM=xterm-256color' ~/.bashrc || echo 'export TERM=xterm-256color' >> ~/.bashrc
@@ -32,3 +32,5 @@ cat << 'EOF'
                           じしˍ,)ノ
 EOF
 echo "Setup complete :3"
+#source
+source ~/.bashrc

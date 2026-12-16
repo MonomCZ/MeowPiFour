@@ -160,8 +160,12 @@ def boot_screen(oled):
 
     oled.image(image)
 
-def list_modes(font,oled):
+def make_mode_list():
     modelist = [ item for item in os.listdir('Modes') if os.path.isdir(os.path.join('Modes', item)) ]
+    return modelist
+
+def list_modes(oled,font,modelist):
+    #modelist = [ item for item in os.listdir('Modes') if os.path.isdir(os.path.join('Modes', item)) ]
     oled_display.clear()
     y = 0
     for mode in modelist:
