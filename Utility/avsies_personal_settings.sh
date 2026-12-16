@@ -1,3 +1,4 @@
+#!/bin/bash
 sudo apt install -y fish zoxide
 echo "exec fish" > ~/.bashrc
 exec fish
