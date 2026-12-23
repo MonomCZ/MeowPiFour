@@ -171,8 +171,10 @@ def list_modes(oled,font,modelist):
     for mode in modelist:
         oled_display.display_text(mode, y, font)
         y += 11
-        
+        #v tomhle kodu je takovej bordel pico kazda vec importuje UPLNE vsechno takze je pak jedna vec importovana 50x vole kamo PSAL JSEM TO JA to je nejhorsi pico no takze tak
     oled_display.show(oled)
+    #ted na me rve error kvuly komentary odstrelte se pls
+
 
 
 
