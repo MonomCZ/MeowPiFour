@@ -58,3 +58,4 @@ while Running:
         mode_name=modelist[0]
         function_name=import_modes_infos[f'{mode_name}_info'].start
         getattr(imported_main_mode_files[mode_name], function_name)()
+        time.sleep(0.5)
