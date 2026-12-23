@@ -28,6 +28,7 @@ Functions.ui.list_modes(oled,font,modelist)
 
 while True:
     if gpio_buttons.button1:
+        print("Button 1 pressed")
         modelist[0]=m0
         modelist[1]=m1
         m0=modelist[1]

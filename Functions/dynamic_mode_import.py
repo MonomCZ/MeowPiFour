@@ -23,4 +23,5 @@ def import_modes():
     return imported_modes_infos, imported_main_mode_files
 #when using the function use 
 #imported_modes_infos, imported_main_mode_files = import_modes()
-import_modes_infos, imported_main_mode_files = import_modes()
+if __name__ == "__main__":
+    imported_modes_infos, imported_main_mode_files = import_modes()
