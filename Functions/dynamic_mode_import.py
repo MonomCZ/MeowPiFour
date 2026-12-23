@@ -1,5 +1,6 @@
 import os
 
+#you can do imported_main_mode_files["TestMode"].run_testmode() to run an inmported function for example
 def import_modes():
     imported_main_mode_files = {}
     imported_modes_infos = {}

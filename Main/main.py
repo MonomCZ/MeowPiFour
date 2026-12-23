@@ -9,26 +9,31 @@ import board
 import busio
 import time
 
-print("imports done")
+Running = True
 
 font = config.font
 #oled display shi
 WIDTH = 128
 HEIGHT = 64
 
-modelist=Functions.ui.make_mode_list()
+
+
+
+
 
 i2c = busio.I2C(board.SCL, board.SDA)
 oled = adafruit_ssd1306.SSD1306_I2C(WIDTH, HEIGHT, i2c)
 oled.fill(0)
 oled.show()
 
-#import_modes_infos, imported_main_mode_files = Functions.dynamic_mode_import.import_modes()
+import_modes_infos, imported_main_mode_files = Functions.dynamic_mode_import.import_modes()
+modelist=Functions.ui.make_mode_list()
+
 Functions.ui.boot_screen(oled)
 time.sleep(3)
 Functions.ui.list_modes(oled,font,modelist)
 
-while True:
+while Running:
     if Functions.gpio_buttons.button1():
     
         m0=modelist[1]
@@ -39,3 +44,14 @@ while True:
         Functions.oled_display.clear()
         Functions.ui.list_modes(oled,font,modelist)
         time.sleep(0.5)
+    elif Functions.gpio_buttons.button2():
+        m0=modelist[0]
+        m1=modelist[1]
+        modelist[0]=m1
+        modelist[1]=m0
+
+        Functions.oled_display.clear()
+        Functions.ui.list_modes(oled,font,modelist)
+        time.sleep(0.5)
+    elif Functions.gpio_buttons.button3():
+        imported_main_mode_files[modelist[0]].imported_modes_infos[modelist[0] + "_info"].start
