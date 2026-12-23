@@ -34,7 +34,6 @@ EOF
 echo "Setup complete :3"
 #source
 source ~/.bashrc
-echo 'THEESE ARE THE CUSTOM COMMANDS YOU CAN USE NOW:'
-echo 'THEESE ARE THE CUSTOM COMMANDS YOU CAN USE NOW:'
-echo 'THEESE ARE THE CUSTOM COMMANDS YOU CAN USE NOW:'
-meow-help
+echo 'RUN meow-help TO SEE CUSTOM COMMANDS'
+echo 'RUN meow-help TO SEE CUSTOM COMMANDS'
+echo 'RUN meow-help TO SEE CUSTOM COMMANDS'
