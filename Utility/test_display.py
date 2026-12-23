@@ -12,6 +12,11 @@ HEIGHT = 64
 image = Image.new("1", (WIDTH, HEIGHT))
 draw = ImageDraw.Draw(image)
 
+i2c = busio.I2C(board.SCL, board.SDA)
+oled = adafruit_ssd1306.SSD1306_I2C(WIDTH, HEIGHT, i2c)
+oled.fill(0)
+oled.show()
+
 # the display fits 21 character per line
 
 def display_text(text,y,font):
