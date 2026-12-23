@@ -9,6 +9,8 @@ import board
 import busio
 import time
 
+print("imports done")
+
 font = config.font
 #oled display shi
 WIDTH = 128
