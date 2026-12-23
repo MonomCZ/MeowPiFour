@@ -21,11 +21,8 @@ sudo raspi-config nonint do_i2c 0
 #fix kitty terminal when ssh-ing
 echo export TERM=xterm-256color > ~/.bashrc
 #custom command
-echo 'alias meow_turn_off_oled="python ~/MeowPiFour/Utility/turn_off_oled.py"' >> ~/.bashrc
-echo 'alias meow_update="bash ~/MeowPiFour/Utility/UPDATE.sh"' >> ~/.bashrc
-
-#fix for a rare issue i once had with ssh
-grep -qxF 'export TERM=xterm-256color' ~/.bashrc || echo 'export TERM=xterm-256color' >> ~/.bashrc
+echo 'alias meow-turn_off_oled="python ~/MeowPiFour/Utility/turn_off_oled.py"' >> ~/.bashrc
+echo 'alias meow-update="bash ~/MeowPiFour/Utility/UPDATE.sh"' >> ~/.bashrc
 
 cat << 'EOF'
                            ╱|、
