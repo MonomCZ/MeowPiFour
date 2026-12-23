@@ -55,4 +55,6 @@ while Running:
         Functions.ui.list_modes(oled,font,modelist)
         time.sleep(0.5)
     elif Functions.gpio_buttons.button3():
-        imported_main_mode_files[modelist[0]].imported_modes_infos[modelist[0] + "_info"].start
+        mode_name=modelist[0]
+        function_name=import_modes_infos[f'{mode_name}_info'].start
+        getattr(imported_main_mode_files[mode_name], function_name)()
