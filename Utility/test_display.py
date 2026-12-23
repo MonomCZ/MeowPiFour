@@ -37,6 +37,6 @@ def show(oled):
     oled.image(image)
     oled.show()
 
-
+font = ImageFont.truetype('/usr/share/fonts/truetype/msttcorefonts/Comic_Sans_MS_Bold.ttf', 12)
 display_text("MeowPi 4", 0, font)
 show(oled)
