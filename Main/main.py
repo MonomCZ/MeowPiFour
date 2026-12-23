@@ -2,6 +2,7 @@
 import Functions.ui
 import Functions.gpio_buttons
 import Functions.oled_display
+import Functions.dynamic_mode_import
 import Main.config as config
 import Functions.oled_display as oled_display
 import adafruit_ssd1306
