@@ -1,5 +1,5 @@
 #original from https://github.com/MonomCZ/MeowPi-3
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 import board
 import busio
 import adafruit_ssd1306
