@@ -1,4 +1,5 @@
 #!/bin/bash
+#this just sets fish and zoxide as the default
 sudo apt install -y fish zoxide
 echo "exec fish" >> ~/.bashrc
 
