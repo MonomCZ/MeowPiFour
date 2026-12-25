@@ -15,7 +15,6 @@ source /etc/environment
 pip3 install --break-system-packages adafruit-blinka adafruit-circuitpython-ssd1306
 
 
-
 sudo raspi-config nonint do_i2c 0
 
 #fix kitty terminal when ssh-ing
