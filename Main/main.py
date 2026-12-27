@@ -72,9 +72,12 @@ while Running:
                 mode_options[list(mode_options.keys())[0]]=mode_options[m0]
                 mode_options[list(mode_options.keys())[1]]=mode_options[m1]
 
+                print(mode_options) #debug
+
                 Functions.oled_display.clear()
                 Functions.ui.list_modes(oled,font,mode_options)
                 time.sleep(0.5)
+
             elif Functions.gpio_buttons.button2(): #list down
                 m0=list(mode_options.keys())[0]
                 m1=list(mode_options.keys())[1]
@@ -84,5 +87,6 @@ while Running:
                 Functions.oled_display.clear()
                 Functions.ui.list_modes(oled,font,mode_options)
                 time.sleep(0.5)
+
             elif Functions.gpio_buttons.button5(): #exit config
                 selecting_options=False
