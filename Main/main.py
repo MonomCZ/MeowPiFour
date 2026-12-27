@@ -32,9 +32,10 @@ modelist=Functions.ui.make_mode_list()
 
 Functions.ui.boot_screen(oled)
 time.sleep(3)
-Functions.ui.list_modes(oled,font,modelist)
+
 
 while Running:
+    Functions.ui.list_modes(oled,font,modelist)
     if Functions.gpio_buttons.button1(): #list up
     
         m0=modelist[1]
@@ -63,3 +64,25 @@ while Running:
         mode_name=modelist[0]
         mode_options=import_modes_infos[f'{mode_name}_info'].options
         Functions.ui.list_modes(oled,font,mode_options)
+        selecting_options=True
+        while selecting_options:
+            if Functions.gpio_buttons.button1(): #list up
+                m0=list(mode_options.keys())[1]
+                m1=list(mode_options.keys())[0]
+                mode_options[list(mode_options.keys())[0]]=mode_options[m0]
+                mode_options[list(mode_options.keys())[1]]=mode_options[m1]
+
+                Functions.oled_display.clear()
+                Functions.ui.list_modes(oled,font,mode_options)
+                time.sleep(0.5)
+            elif Functions.gpio_buttons.button2(): #list down
+                m0=list(mode_options.keys())[0]
+                m1=list(mode_options.keys())[1]
+                mode_options[list(mode_options.keys())[0]]=mode_options[m1]
+                mode_options[list(mode_options.keys())[1]]=mode_options[m0]
+
+                Functions.oled_display.clear()
+                Functions.ui.list_modes(oled,font,mode_options)
+                time.sleep(0.5)
+            elif Functions.gpio_buttons.button5(): #exit config
+                selecting_options=False
