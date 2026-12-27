@@ -21,7 +21,8 @@ echo export TERM=xterm-256color > ~/.bashrc
 #custom command
 echo 'alias meow-turn_off_oled="python ~/MeowPiFour/Utility/turn_off_oled.py"' >> ~/.bashrc
 echo 'alias meow-update="bash ~/MeowPiFour/Utility/UPDATE.sh"' >> ~/.bashrc
-echo "meow-help() { printf '%s\\n' 'meow-turn_off_oled: clears the display obv' 'meow-update: pulls from git (you HAVE to be somewhere under the MeowPiFour dir)'; }" >> ~/.bashrc
+echo 'alias meow-run="PYTHONPATH=~/MeowPiFour python ~/MeowPiFour/Main/main.py"' >> ~/.bashrc
+echo "meow-help() { printf '%s\\n' 'meow-turn_off_oled: clears the display obv' 'meow-update: pulls from git (you HAVE to be somewhere under the MeowPiFour dir)' 'meow-run: runs main.py with the right pythonpath'; }" >> ~/.bashrc
 cat << 'EOF'
                            ╱|、
                           (˚ˎ 。7
