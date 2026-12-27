@@ -67,22 +67,25 @@ while Running:
         selecting_options=True
         while selecting_options:
             if Functions.gpio_buttons.button1(): #list up
-                m0=list(mode_options.keys())[1]
-                m1=list(mode_options.keys())[0]
-                mode_options[list(mode_options.keys())[0]]=mode_options[m0]
-                mode_options[list(mode_options.keys())[1]]=mode_options[m1]
+                keys = list(mode_options.keys())
+                k0,k1 = keys[0], keys[1]
+                m0=mode_options[k0]
+                m1=mode_options[k1]
 
-                print(mode_options) #debug
+                mode_options[k0]=m1
+                mode_options[k1]=m0
+
+                #print(mode_options) #debug
 
                 Functions.oled_display.clear()
                 Functions.ui.list_modes(oled,font,mode_options)
                 time.sleep(0.5)
 
             elif Functions.gpio_buttons.button2(): #list down
-                m0=list(mode_options.keys())[0]
-                m1=list(mode_options.keys())[1]
-                mode_options[list(mode_options.keys())[0]]=mode_options[m1]
-                mode_options[list(mode_options.keys())[1]]=mode_options[m0]
+                keys = list(mode_options.keys())
+                k0,k1 = keys[0], keys[1]
+                m0=mode_options[k0]
+                m1=mode_options[k1]
 
                 Functions.oled_display.clear()
                 Functions.ui.list_modes(oled,font,mode_options)
