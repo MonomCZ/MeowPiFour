@@ -35,7 +35,7 @@ time.sleep(3)
 Functions.ui.list_modes(oled,font,modelist)
 
 while Running:
-    if Functions.gpio_buttons.button1():
+    if Functions.gpio_buttons.button1(): #list up
     
         m0=modelist[1]
         m1=modelist[0]
@@ -45,7 +45,7 @@ while Running:
         Functions.oled_display.clear()
         Functions.ui.list_modes(oled,font,modelist)
         time.sleep(0.5)
-    elif Functions.gpio_buttons.button2():
+    elif Functions.gpio_buttons.button2(): #list down
         m0=modelist[0]
         m1=modelist[1]
         modelist[0]=m1
@@ -54,8 +54,12 @@ while Running:
         Functions.oled_display.clear()
         Functions.ui.list_modes(oled,font,modelist)
         time.sleep(0.5)
-    elif Functions.gpio_buttons.button3():
+    elif Functions.gpio_buttons.button3(): #run mode
         mode_name=modelist[0]
         function_name=import_modes_infos[f'{mode_name}_info'].start
         getattr(imported_main_mode_files[mode_name], function_name)()
         time.sleep(0.5)
+    elif Functions.gpio_buttons.button4(): #mode config
+        mode_name=modelist[0]
+        mode_options=import_modes_infos[f'{mode_name}_info'].options
+        Functions.ui.list_modes(oled,font,mode_options)
